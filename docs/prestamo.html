@@ -46,7 +46,93 @@
     </nav>
         
     <main id="contenido">
+      <p>
+        Complete el formulario para solicitar un libro de la Colección General.<br>
+        Los campos marcados con * son obligatorios.
+      </p>
 
+      <form action="/api/prestamos" method="post" name="solicitud-prestamo" autocomplete="on">
+
+        <fieldset>
+          <legend>Datos del usuario</legend>
+
+          <label for="nombre">Nombre completo *</label>
+          <input id="nombre" name="nombre" type="text"
+                 autocomplete="name" minlength="5" maxlength="60" required>
+
+          <label for="codigo">Código de usuario *</label>
+          <input id="codigo" name="codigo" type="text"
+                 pattern="[0-9]{8}"
+                 title="Ocho dígitos, sin guiones ni espacios"
+                 inputmode="numeric"
+                 aria-describedby="ayuda-codigo" required>
+          <p id="ayuda-codigo">Escríbalo con ocho dígitos, sin guiones ni espacios.</p>
+
+          <label for="correo">Correo institucional *</label>
+          <input id="correo" name="correo" type="email"
+                 pattern=".+@utp\.ac\.pa"
+                 title="Debe terminar en @utp.ac.pa"
+                 autocomplete="email"
+                 aria-describedby="ayuda-correo" required>
+          <p id="ayuda-correo">Debe terminar en @utp.ac.pa, por ejemplo nombre.apellido@utp.ac.pa.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>El libro</legend>
+
+          <label for="titulo">Título *</label>
+          <input id="titulo" name="titulo" type="text" list="titulos"
+                 aria-describedby="ayuda-titulo" required>
+          <p id="ayuda-titulo">Puede elegir uno de la lista o escribir el título completo.</p>
+
+          <datalist id="titulos">
+            <option value="Clean Code">
+            <option value="Eloquent JavaScript">
+            <option value="HTML and CSS: Design and Build Websites">
+            <option value="Fundamentos de bases de datos">
+            <option value="Ingeniería de software">
+          </datalist>
+
+          <fieldset>
+            <legend>Ejemplar *</legend>
+            <input id="ej-1" name="ejemplar" type="radio" value="e1" disabled
+                   aria-describedby="ayuda-ej1">
+            <label for="ej-1">e.1</label>
+            <input id="ej-2" name="ejemplar" type="radio" value="e2" required>
+            <label for="ej-2">e.2</label>
+            <input id="ej-3" name="ejemplar" type="radio" value="e3">
+            <label for="ej-3">e.3</label>
+            <p id="ayuda-ej1">El e.1 no se presta: se reserva para consulta en sala.</p>
+          </fieldset>
+
+          <label for="retiro">Fecha de retiro *</label>
+          <input id="retiro" name="retiro" type="date"
+                 min="2026-12-17"
+                 aria-describedby="ayuda-retiro" required>
+          <p id="ayuda-retiro">El libro se retira a partir del 17 de diciembre de 2026.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condiciones</legend>
+
+          <input id="sin-adeudos" name="sin_adeudos" type="checkbox" value="si" required>
+          <label for="sin-adeudos">Declaro que no tengo adeudos ni multas *</label>
+
+          <input id="reglamento" name="reglamento" type="checkbox" value="si" required>
+          <label for="reglamento">Acepto las
+            <a href="index.html#renovaciones">condiciones de renovación</a> *</label>
+
+          <label for="observaciones">Observaciones (opcional)</label>
+          <textarea id="observaciones" name="observaciones" rows="4"
+                    maxlength="300" aria-describedby="ayuda-observaciones"></textarea>
+          <p id="ayuda-observaciones">Máximo 300 caracteres.</p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Solicitar el préstamo</button>
+          <button type="reset">Borrar el formulario</button>
+        </p>
+      </form>
     </main>
 
     <footer>
